@@ -51,24 +51,24 @@ test("all strategies find a chain of the same length on generated sets", () => {
   }
 });
 
-test("source.txt: flow finds 67 fragments with far fewer calls", () => {
-  const text = readFileSync(new URL("./data/source.txt", import.meta.url), "utf8");
+test("sample.txt: flow finds 60 fragments with far fewer calls", () => {
+  const text = readFileSync(new URL("./data/sample.txt", import.meta.url), "utf8");
   const edges = parseEdges(parseFragments(text).fragments);
   const { path, calls } = strategies.get("flow")!(edges);
 
-  assert.equal(path.length, 67);
+  assert.equal(path.length, 60);
   assert.ok(isChain(edges, path));
-  // blocks without the bound: 156 024 654 calls
-  assert.equal(calls, 109924);
+  // blocks without the bound: 41 070 757 calls
+  assert.equal(calls, 190774);
 });
 
-test("source.txt: sorted starts need fewer calls than flow", () => {
-  const text = readFileSync(new URL("./data/source.txt", import.meta.url), "utf8");
+test("sample.txt: sorted starts need fewer calls than flow", () => {
+  const text = readFileSync(new URL("./data/sample.txt", import.meta.url), "utf8");
   const edges = parseEdges(parseFragments(text).fragments);
   const { path, calls } = strategies.get("sorted")!(edges);
 
-  assert.equal(path.length, 67);
+  assert.equal(path.length, 60);
   assert.ok(isChain(edges, path));
-  // flow in file order: 109 924 calls
-  assert.equal(calls, 50481);
+  // flow in file order: 190 774 calls
+  assert.equal(calls, 25713);
 });

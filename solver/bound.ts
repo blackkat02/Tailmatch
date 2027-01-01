@@ -1,4 +1,4 @@
-import { buildGraph, CODE_COUNT, parseEdges, type Graph } from "./graph.ts";
+import { buildGraph, CODE_COUNT, type Graph } from "./graph.ts";
 import type { Block } from "./prepare.ts";
 
 // Indexes of unused blocks that can still be reached from the start code.

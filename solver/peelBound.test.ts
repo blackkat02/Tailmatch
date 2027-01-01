@@ -68,9 +68,9 @@ test("first is not added when there are no first fragments", () => {
   );
 });
 
-test("source.txt: 86", () => {
-  const text = readFileSync(new URL("./data/source.txt", import.meta.url), "utf8");
-  assert.equal(peelBound(parseEdges(parseFragments(text).fragments)), 86);
+test("sample.txt: 81", () => {
+  const text = readFileSync(new URL("./data/sample.txt", import.meta.url), "utf8");
+  assert.equal(peelBound(parseEdges(parseFragments(text).fragments)), 81);
 });
 
 test("never below the longest chain on generated sets", () => {
